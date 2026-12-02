@@ -14,9 +14,9 @@ func TestCleanInput(t *testing.T) {
 			expected: []string{"hello", "world"},
 		},
 		{
-			input: "Charmander Bulbasaur PIKACHU"
-			expected: ["charmander", "bulbasaur", "pikachu"]
-		}
+			input: "Charmander Bulbasaur PIKACHU",
+			expected: []string{"charmander", "bulbasaur", "pikachu"},
+		},
 	}
 
 	passCases := 0
@@ -30,6 +30,13 @@ func TestCleanInput(t *testing.T) {
 		for i := range actual {
 			word := actual[i]
 			expectedWord := c.expected[i]
+			if word != expectedWord {
+				failCases++
+				break
+			}
+			if i == len(actual) {
+				passCases++
+			}
 		}
 	}
 }
