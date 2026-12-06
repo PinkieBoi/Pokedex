@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func commandHelp() error {
+func commandHelp(cfg *config) error {
 	fmt.Println("Usage:\n\nhelp: Displays a help message\nexit: Exit the Pokedex")
 	return nil
 }

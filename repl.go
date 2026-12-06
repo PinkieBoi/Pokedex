@@ -7,14 +7,19 @@ import (
 	"strings"
 )
 
+type config struct {
+	configState		string
+	commandRegistry	map[string]cliCommand
+}
+
 type cliCommand struct {
 	name		string
 	description	string
-	callback	func() error
+	callback	func(cfg *config) error
 }
 
-func mapCommands() map[string]cliCommand {
-	mappedCmnds := map[string]cliCommand {
+func mapCommands(cfg *config) map[string]cliCommand {
+	mappedCmnds := map[string]cliCommand{
 		"exit": {
 			name:			"exit",
 			description:	"Exit the Pokedex",
@@ -30,17 +35,20 @@ func mapCommands() map[string]cliCommand {
 }
 
 func cleanInput(text string) []string {
-	return strings.Fields(text)
+	return strings.Fields(strings.ToLower(text))
 }
 
-func startRepl() {
-	mappedCmnds := mapCommands()
+func startRepl(cfg *config) {
+	mappedCmnds := mapCommands(cfg)
 	scnr := bufio.NewScanner(os.Stdin)
 	for true {
 		fmt.Print("Pokedex > ")
 		scnr.Scan()
 		cmnd := cleanInput(scnr.Text())[0]
-		err := mappedCmnds[cmnd].callback()
+		if len(cmnd) == 0 {
+			continue
+		}
+		err := mappedCmnds[cmnd].callback(cfg)
 		if err != nil {
 			fmt.Println("Unknown command")
 		}
